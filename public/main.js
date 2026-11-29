@@ -67,7 +67,7 @@ document.documentElement.classList.add('js');
 
 // Scroll reveal: fade sections up as they come into view
 const revealTargets = document.querySelectorAll(
-  '.section-head, .service-card, .price-card, .why-item, .why-visual, ' +
+  '.section-head, .service-card, .step, .suburbs, .faq details, .price-card, .why-item, .why-visual, ' +
   '.contact-info, .contact-form, .split-section > *, .stat-card, .cta-band .container, .footer-top'
 );
 revealTargets.forEach(el => {
@@ -102,3 +102,12 @@ const headerEl = document.querySelector('header');
 const onScroll = () => headerEl && headerEl.classList.toggle('scrolled', window.scrollY > 10);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// Mobile quick-action bar appears after scrolling past the hero
+const mobileBar = document.querySelector('.mobile-bar');
+const heroEl = document.querySelector('.hero');
+if (mobileBar && heroEl) {
+  const toggleBar = () => mobileBar.classList.toggle('show', window.scrollY > heroEl.offsetHeight * 0.6);
+  window.addEventListener('scroll', toggleBar, { passive: true });
+  toggleBar();
+}
