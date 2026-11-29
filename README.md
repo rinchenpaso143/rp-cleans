@@ -1,4 +1,4 @@
-# Fresh Start Cleaning Adelaide — Website
+# RP Cleans Adelaide — Website
 
 A simple website with a working contact form. When someone submits the form:
 1. Their enquiry is saved (so you never lose it, even if email fails)
@@ -6,7 +6,9 @@ A simple website with a working contact form. When someone submits the form:
 
 ## What's in this folder
 
-- `public/index.html` — the website itself
+- `public/index.html`, `public/about.html` — the website pages
+- `public/styles.css` — all styling (black & gold brand colours are at the top)
+- `public/main.js` — mobile menu + contact form script
 - `server.js` — the backend that receives form submissions
 - `data/leads.json` — where enquiries are saved (created automatically)
 - `.env.example` — template for your settings (copy this to `.env`)
@@ -45,7 +47,7 @@ Render has a free tier, deploys straight from a GitHub repo, and doesn't require
    - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `TO_EMAIL`, `ADMIN_KEY`
 6. Click **Create Web Service**
 
-Render will build and deploy your site, giving you a live URL like `fresh-start-cleaning.onrender.com` within a few minutes.
+Render will build and deploy your site, giving you a live URL like `rp-cleans.onrender.com` within a few minutes.
 
 **Step 3 — Get email notifications working**
 
@@ -58,7 +60,7 @@ You can also use a dedicated email-sending service like [Resend](https://resend.
 
 **Step 4 — Connect your own domain (optional)**
 
-Once deployed, Render lets you add a custom domain (e.g. `freshstartcleaningadelaide.com.au`) under the service's **Settings → Custom Domains**. You'll buy the domain separately through a registrar like [namecheap.com](https://namecheap.com) or [crazydomains.com.au](https://crazydomains.com.au), then point it at Render by following their instructions.
+Once deployed, Render lets you add a custom domain (e.g. `rpcleans.com.au`) under the service's **Settings → Custom Domains**. You'll buy the domain separately through a registrar like [namecheap.com](https://namecheap.com) or [crazydomains.com.au](https://crazydomains.com.au), then point it at Render by following their instructions.
 
 ## Viewing saved enquiries
 

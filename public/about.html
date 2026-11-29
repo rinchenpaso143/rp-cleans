@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us | Fresh Start Cleaning Adelaide</title>
-<meta name="description" content="Locally owned and operated, Fresh Start Cleaning Adelaide provides reliable, friendly home and office cleaning across Adelaide metro.">
+<title>About Us | RP Cleans Adelaide</title>
+<meta name="description" content="Locally owned and operated, RP Cleans provides reliable, friendly home and office cleaning across Adelaide metro.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,22 +17,22 @@
 <!-- ===== HEADER ===== -->
 <header>
   <div class="nav-wrap">
-    <a href="index.html" class="logo-group" aria-label="RP Cleans home" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-  <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-    <circle cx="21" cy="25" r="19" fill="#111111"></circle>
-    <circle cx="21" cy="25" r="17.5" stroke="#D4AF37" stroke-width="1.6"></circle>
-    <ellipse cx="12.5" cy="15.5" rx="4" ry="2.4" transform="rotate(-35 12.5 15.5)" fill="#FFFFFF" opacity="0.3"></ellipse>
-    <text x="21" y="31" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="17" font-weight="900" fill="#D4AF37">RP</text>
-    <path d="M37 3 L38.9 8.1 L44 10 L38.9 11.9 L37 17 L35.1 11.9 L30 10 L35.1 8.1 Z" fill="#D4AF37"></path>
-  </svg>
-  <div class="rp-word" style="display:flex !important;flex-direction:column !important;line-height:1.15 !important;">
-    <div style="font-size:22px !important;font-weight:800 !important;color:#111111 !important;text-transform:none !important;letter-spacing:0 !important;white-space:nowrap !important;">RP <b style="display:inline !important;color:#8A6A1F !important;font-weight:800 !important;text-transform:none !important;letter-spacing:0 !important;">Cleans</b></div>
-    <div style="font-size:11px !important;font-weight:600 !important;color:#333333 !important;text-transform:none !important;letter-spacing:0 !important;white-space:nowrap !important;">Everyone deserves a fresh start</div>
-  </div>
-</a>
-    <nav>
+    <a href="index.html" class="logo" aria-label="RP Cleans home">
+      <svg class="logo-mark" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+        <circle cx="21" cy="25" r="19" fill="#141414"/>
+        <circle cx="21" cy="25" r="17.5" stroke="#D4AF37" stroke-width="1.6"/>
+        <ellipse cx="12.5" cy="15.5" rx="4" ry="2.4" transform="rotate(-35 12.5 15.5)" fill="#FFFFFF" opacity="0.3"/>
+        <text x="21" y="31" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="17" font-weight="900" fill="#D4AF37">RP</text>
+        <path d="M37 3 L38.9 8.1 L44 10 L38.9 11.9 L37 17 L35.1 11.9 L30 10 L35.1 8.1 Z" fill="#D4AF37"/>
+      </svg>
+      <span class="logo-text">
+        <span class="logo-name">RP <b>Cleans</b></span>
+        <span class="logo-tag">Everyone deserves a fresh start</span>
+      </span>
+    </a>
+    <nav id="site-nav">
       <ul>
-        <li><a href="about.html">About</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
         <li><a href="index.html#services">Services</a></li>
         <li><a href="index.html#pricing">Pricing</a></li>
         <li><a href="index.html#why">Why us</a></li>
@@ -38,20 +41,21 @@
     </nav>
     <div class="nav-cta">
       <a href="index.html#contact" class="btn btn-outline">Get a quote</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </div>
-    <button class="menu-toggle" aria-label="Menu">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C4A3B" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
   </div>
 </header>
 
+<main>
 <!-- ===== PAGE HERO ===== -->
 <section class="page-hero">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a> <span>/ About</span></div>
-    <span class="eyebrow">🌿 Locally owned &middot; Adelaide metro</span>
-    <h1>About Fresh Start Cleaning Adelaide</h1>
-    <p>Friendly, reliable cleaning for homes and small businesses across Adelaide — built on the same care and attention to detail as a favour for a friend.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+    <span class="eyebrow">Locally owned &middot; Adelaide metro</span>
+    <h1>About <em>RP Cleans</em></h1>
+    <p>Friendly, reliable cleaning for homes and small businesses across Adelaide, done with the same care and attention to detail as a favour for a friend.</p>
   </div>
 </section>
 
@@ -59,11 +63,11 @@
 <section>
   <div class="container">
     <div class="split-section">
-      <img src="about-team.jpg">
+      <img src="about-team.jpg" alt="The RP Cleans team at work">
       <div class="split-copy">
         <span class="eyebrow">Who we are</span>
         <h2>A small local team, not a call centre</h2>
-        <p>Fresh Start Cleaning Adelaide is a locally owned and operated cleaning service, built around a simple idea: your home or workplace deserves the same care and consistency every single visit — from a team that actually shows up, on time, ready to work.</p>
+        <p>RP Cleans is a locally owned and operated cleaning service, built around a simple idea: your home or workplace deserves the same care and consistency every single visit, from a team that actually shows up, on time, ready to work.</p>
         <p>Whether you need a regular clean to keep on top of things, a deep clean for a fresh reset, or an end-of-lease clean to get your bond back, we bring the same checklist-driven standard to every job, big or small.</p>
         <a href="index.html#contact" class="btn btn-primary">Get a free quote</a>
       </div>
@@ -72,46 +76,46 @@
 </section>
 
 <!-- ===== OUR STORY ===== -->
-<section style="background:var(--mint-card);">
+<section class="section-alt">
   <div class="container">
     <div class="split-section reverse">
-      <img src="supplies.jpg">
+      <img src="supplies.jpg" alt="Professional cleaning supplies">
       <div class="split-copy">
         <span class="eyebrow">Our story</span>
-        <h2>Starting fresh, for you and for us</h2>
-        <p>Fresh Start Cleaning Adelaide began with time spent working in the commercial cleaning industry and seeing, up close, what really makes a difference to clients: turning up reliably, communicating clearly, and never treating a job as "good enough" when it could be done properly.</p>
-        <p>We started this business to bring that same standard directly to Adelaide homes and small businesses — with upfront pricing, no lock-in contracts on regular cleans, and a genuine guarantee behind every visit.</p>
+        <h2>A fresh start, for you and for us</h2>
+        <p>RP Cleans began with time spent working in the commercial cleaning industry and seeing, up close, what really makes a difference to clients: turning up reliably, communicating clearly, and never treating a job as "good enough" when it could be done properly.</p>
+        <p>We started this business to bring that same standard directly to Adelaide homes and small businesses, with upfront pricing, no lock-in contracts on regular cleans, and a genuine guarantee behind every visit.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== OUR COMMITMENT / TRUST GRID ===== -->
+<!-- ===== OUR COMMITMENT ===== -->
 <section id="commitment">
   <div class="container">
-    <div class="section-head" style="margin:0 auto 40px; text-align:center;">
+    <div class="section-head center">
       <span class="eyebrow">Our commitment</span>
       <h2>What you can expect, every visit</h2>
       <p>No shortcuts, no surprise fees, no unfamiliar faces. Just a consistent, trustworthy clean.</p>
     </div>
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-icon">🛡️</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></div>
         <h4>Fully insured</h4>
         <p>Public liability cover on every job, for full peace of mind.</p>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🔍</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div>
         <h4>Police-checked team</h4>
         <p>Every cleaner is vetted before they ever step into your space.</p>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🌱</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg></div>
         <h4>Eco-friendly products</h4>
         <p>Safe around kids, pets, and allergies, without cutting corners.</p>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">✅</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
         <h4>Satisfaction guarantee</h4>
         <p>Not happy with an area? We'll come back and fix it, free.</p>
       </div>
@@ -120,38 +124,50 @@
 </section>
 
 <!-- ===== SERVICE AREA MAP ===== -->
-<section style="background:var(--forest); color:var(--cream);">
+<section class="section-dark">
   <div class="container">
     <div class="split-section">
       <div class="split-copy">
-        <span class="eyebrow" style="background:rgba(255,255,255,0.12); color:var(--honey);">Where we work</span>
-        <h2 style="color:var(--cream);">Proudly serving Adelaide metro</h2>
-        <p style="color:rgba(251,247,239,0.8);">From the CBD out through the inner and eastern suburbs, we cover homes and small businesses across greater Adelaide. Not sure if you're in range? Just ask — we're always expanding.</p>
-        <a href="index.html#contact" class="btn btn-honey">Check your suburb</a>
+        <span class="eyebrow">Where we work</span>
+        <h2>Proudly serving Adelaide metro</h2>
+        <p>From the CBD out through the inner and eastern suburbs, we cover homes and small businesses across greater Adelaide. Not sure if you're in range? Just ask, we're always expanding.</p>
+        <a href="index.html#contact" class="btn btn-gold">Check your suburb</a>
       </div>
       <div class="map-wrap">
-        <iframe loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105432.0!2d138.5999!3d-34.9285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0ce67b3ccca77%3A0x1!2sAdelaide+SA!5e0!3m2!1sen!2sau" allowfullscreen></iframe>
+        <iframe loading="lazy" title="Map of Adelaide service area" src="https://www.google.com/maps?q=Adelaide+SA&amp;z=10&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== CTA STRIP ===== -->
-<section>
-  <div class="container" style="text-align:center;">
-    <h2 style="margin-bottom:14px;">Ready for a fresh start?</h2>
-    <p style="color:#4C5C51; max-width:480px; margin:0 auto 26px;">Get a free, no-obligation quote today — usually back to you within one business day.</p>
+<!-- ===== CTA ===== -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Ready for a <em>fresh start</em>?</h2>
+    <p>Get a free, no-obligation quote today. We'll usually get back to you within one business day.</p>
     <a href="index.html#contact" class="btn btn-primary">Get a free quote</a>
   </div>
 </section>
+</main>
 
 <!-- ===== FOOTER ===== -->
 <footer>
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="logo-word">Fresh Start<span>Cleaning Adelaide</span></div>
-        <p>Friendly, reliable home and office cleaning across Adelaide. A fresh start, every visit.</p>
+        <a href="index.html" class="logo on-dark" aria-label="RP Cleans home">
+          <svg class="logo-mark" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+            <circle cx="21" cy="25" r="19" fill="#1F1F1F"/>
+            <circle cx="21" cy="25" r="17.5" stroke="#D4AF37" stroke-width="1.6"/>
+            <text x="21" y="31" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="17" font-weight="900" fill="#D4AF37">RP</text>
+            <path d="M37 3 L38.9 8.1 L44 10 L38.9 11.9 L37 17 L35.1 11.9 L30 10 L35.1 8.1 Z" fill="#D4AF37"/>
+          </svg>
+          <span class="logo-text">
+            <span class="logo-name">RP <b>Cleans</b></span>
+            <span class="logo-tag">Cleaning Adelaide</span>
+          </span>
+        </a>
+        <p>Friendly, reliable home and office cleaning across Adelaide. Because everyone deserves a fresh start.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -167,6 +183,7 @@
           <h4>Company</h4>
           <ul>
             <li><a href="about.html">About</a></li>
+            <li><a href="index.html#why">Why us</a></li>
             <li><a href="index.html#pricing">Pricing</a></li>
             <li><a href="index.html#contact">Contact</a></li>
           </ul>
@@ -174,28 +191,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Fresh Start Cleaning Adelaide. All rights reserved.</span>
+      <span>© <span class="year">2026</span> RP Cleans. All rights reserved.</span>
       <span>ABN: XX XXX XXX XXX</span>
     </div>
   </div>
 </footer>
 
-<script>
-  const toggle = document.querySelector('.menu-toggle');
-  const navEl = document.querySelector('nav');
-  toggle.addEventListener('click', () => {
-    navEl.style.display = navEl.style.display === 'flex' ? 'none' : 'flex';
-    navEl.style.position = 'absolute';
-    navEl.style.top = '68px';
-    navEl.style.left = '0';
-    navEl.style.right = '0';
-    navEl.style.background = '#FBF7EF';
-    navEl.style.padding = '20px 28px';
-    navEl.style.flexDirection = 'column';
-    navEl.querySelector('ul').style.flexDirection = 'column';
-    navEl.querySelector('ul').style.gap = '18px';
-  });
-</script>
-
+<script src="main.js"></script>
 </body>
 </html>

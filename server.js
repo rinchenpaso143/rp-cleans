@@ -83,8 +83,8 @@ app.post('/api/contact', async (req, res) => {
       from: process.env.SMTP_USER,
       to: process.env.TO_EMAIL || process.env.SMTP_USER,
       replyTo: email,
-      subject: `New enquiry from ${name} (${suburb})`,
-      text: `New website enquiry:\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nSuburb: ${suburb}\nService: ${service}\n\nMessage:\n${message || '(none)'}`,
+      subject: `RP Cleans: new enquiry from ${name} (${suburb})`,
+      text: `New RP Cleans website enquiry:\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nSuburb: ${suburb}\nService: ${service}\n\nMessage:\n${message || '(none)'}`,
     }).catch(err => {
       // Lead is already saved even if the email fails, so nothing is lost
       console.error('Failed to send notification email:', err.message);
@@ -103,5 +103,5 @@ app.get('/api/leads', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Fresh Start Cleaning Adelaide website running on port ${PORT}`);
+  console.log(`RP Cleans website running on port ${PORT}`);
 });
