@@ -321,7 +321,8 @@
           <span>Mon–Sat, 7am–6pm</span>
         </div>
       </div>
-      <form class="contact-form" id="contactForm">
+      <form class="contact-form" id="contactForm" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="contact">
         <div class="form-row">
           <div class="field">
             <label for="name">Full name</label>

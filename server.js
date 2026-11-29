@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, 'data', 'leads.json');
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Make sure the data folder/file exist
@@ -46,7 +47,46 @@ if (process.env.SMTP_HOST) {
   });
 }
 
-app.post('/api/contact', async (req, res) => {
+// Send the notification email.
+// Preferred: Resend (https://resend.com) — works over normal HTTPS, so it is NOT
+// blocked on Render's free plan (Render free blocks the SMTP ports Gmail uses).
+// Fallback: SMTP (Gmail etc.) — only works on paid hosting plans.
+async function sendNotification({ subject, text, replyTo }) {
+  const to = process.env.TO_EMAIL || process.env.SMTP_USER;
+
+  if (process.env.RESEND_API_KEY) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: process.env.FROM_EMAIL || 'RP Cleans Website <onboarding@resend.dev>',
+        to: [to],
+        reply_to: replyTo,
+        subject,
+        text,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      throw new Error(`Resend error ${res.status}: ${await res.text()}`);
+    }
+    console.log('Notification email sent via Resend to', to);
+    return;
+  }
+
+  if (transporter) {
+    await transporter.sendMail({ from: process.env.SMTP_USER, to, replyTo, subject, text });
+    console.log('Notification email sent via SMTP to', to);
+    return;
+  }
+
+  console.warn('No email service configured (set RESEND_API_KEY) — lead saved but no email sent.');
+}
+
+async function handleContact(req, res) {
   const { name, phone, email, suburb, service, message, website } = req.body || {};
 
   // Honeypot: real visitors never fill this hidden field, bots often do
@@ -76,23 +116,21 @@ app.post('/api/contact', async (req, res) => {
     return res.status(500).json({ ok: false, error: 'Something went wrong saving your request. Please call or email us directly.' });
   }
 
-  if (transporter) {
-    // Not awaited: email happens in the background so a slow or misconfigured
-    // SMTP connection can never leave the visitor's form stuck on "Sending..."
-    transporter.sendMail({
-      from: process.env.SMTP_USER,
-      to: process.env.TO_EMAIL || process.env.SMTP_USER,
-      replyTo: email,
-      subject: `RP Cleans: new enquiry from ${name} (${suburb})`,
-      text: `New RP Cleans website enquiry:\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nSuburb: ${suburb}\nService: ${service}\n\nMessage:\n${message || '(none)'}`,
-    }).catch(err => {
-      // Lead is already saved even if the email fails, so nothing is lost
-      console.error('Failed to send notification email:', err.message);
-    });
-  }
+  const subject = `RP Cleans: new enquiry from ${name} (${suburb})`;
+  const text = `New RP Cleans website enquiry:\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nSuburb: ${suburb}\nService: ${service}\n\nMessage:\n${message || '(none)'}`;
+
+  // Not awaited: email happens in the background so a slow email service
+  // can never leave the visitor's form stuck on "Sending..."
+  sendNotification({ subject, text, replyTo: email }).catch(err => {
+    // Lead is already saved even if the email fails, so nothing is lost
+    console.error('Failed to send notification email:', err.message);
+  });
 
   res.json({ ok: true });
-});
+}
+
+app.post('/api/contact', handleContact);
+app.post('/', handleContact); // same path Netlify Forms uses
 
 // Simple protected endpoint to view all leads: /api/leads?key=YOUR_ADMIN_KEY
 app.get('/api/leads', (req, res) => {

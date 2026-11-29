@@ -1,0 +1,5 @@
+# Netlify settings — the website is plain HTML in the "public" folder,
+# so there is nothing to build.
+[build]
+  publish = "public"
+  command = ""

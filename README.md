@@ -44,19 +44,25 @@ Render has a free tier, deploys straight from a GitHub repo, and doesn't require
    - **Start Command:** `npm start`
    - **Instance Type:** Free
 5. Click **Advanced** and add these environment variables (from your `.env.example`):
-   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `TO_EMAIL`, `ADMIN_KEY`
+   - `RESEND_API_KEY`, `TO_EMAIL`, `ADMIN_KEY` (see Step 3)
 6. Click **Create Web Service**
 
 Render will build and deploy your site, giving you a live URL like `rp-cleans.onrender.com` within a few minutes.
 
-**Step 3 — Get email notifications working**
+**Step 3 — Get email notifications working (Resend)**
 
-If you use Gmail:
-1. Turn on 2-Step Verification on your Google account
-2. Create an "App Password" at https://myaccount.google.com/apppasswords
-3. Use your Gmail address as `SMTP_USER` and the app password as `SMTP_PASS`
+Render's free plan blocks the ports Gmail uses for sending, so this site sends
+emails through Resend instead, which works on the free plan.
 
-You can also use a dedicated email-sending service like [Resend](https://resend.com) or [SendGrid](https://sendgrid.com) if you'd rather not use your personal Gmail — both have free tiers and simple setup guides.
+1. Sign up free at [resend.com](https://resend.com) using the inbox you want enquiries sent to
+2. Go to **API Keys → Create API Key** and copy the key (starts with `re_`)
+3. In Render → your service → **Environment**, add:
+   - `RESEND_API_KEY` = the key
+   - `TO_EMAIL` = the same email you signed up to Resend with
+4. Save. Render restarts the site. Send a test enquiry.
+
+Later, after buying a domain, you can verify it in Resend and set
+`FROM_EMAIL` (e.g. `RP Cleans <hello@rpcleans.com.au>`).
 
 **Step 4 — Connect your own domain (optional)**
 

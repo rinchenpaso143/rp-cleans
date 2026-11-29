@@ -33,20 +33,20 @@ if (form) {
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const res = await fetch('/api/contact', {
+      // Netlify Forms: post the form, URL-encoded, to the site root
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
-      const result = await res.json();
-      if (result.ok) {
+      if (res.ok) {
         form.reset();
         note.textContent = "Thanks! We've received your request and will be in touch within one business day.";
         note.classList.add('success');
       } else {
-        note.textContent = result.error || 'Something went wrong. Please try again or call us directly.';
+        note.textContent = 'Something went wrong. Please try again or call us directly.';
         note.classList.add('error');
       }
     } catch (err) {
