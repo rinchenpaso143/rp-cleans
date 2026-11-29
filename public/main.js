@@ -61,3 +61,44 @@ if (form) {
     }
   });
 }
+
+// ---------- Animations ----------
+document.documentElement.classList.add('js');
+
+// Scroll reveal: fade sections up as they come into view
+const revealTargets = document.querySelectorAll(
+  '.section-head, .service-card, .price-card, .why-item, .why-visual, ' +
+  '.contact-info, .contact-form, .split-section > *, .stat-card, .cta-band .container, .footer-top'
+);
+revealTargets.forEach(el => {
+  // stagger items that sit side by side in a grid
+  const siblings = Array.from(el.parentElement.children);
+  const i = siblings.indexOf(el);
+  el.style.transitionDelay = `${Math.min(i, 4) * 0.1}s`;
+  el.classList.add('reveal');
+});
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.classList.add('visible');
+        io.unobserve(el);
+        // once revealed, hand control back to the normal hover effects
+        setTimeout(() => {
+          el.classList.remove('reveal', 'visible');
+          el.style.transitionDelay = '';
+        }, 1300);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealTargets.forEach(el => io.observe(el));
+} else {
+  revealTargets.forEach(el => el.classList.add('visible'));
+}
+
+// Header shadow after scrolling
+const headerEl = document.querySelector('header');
+const onScroll = () => headerEl && headerEl.classList.toggle('scrolled', window.scrollY > 10);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();

@@ -349,3 +349,89 @@ footer{background:var(--ink); color:rgba(255,255,255,0.65); padding:56px 0 26px;
   .why-visual img{height:320px;}
   .logo-tag{display:none;}
 }
+
+/* =========================================================
+   Animations
+   ========================================================= */
+
+/* Hero entrance — staggered fade-up on page load */
+@keyframes fadeUp{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:none;}}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+@keyframes popIn{from{opacity:0; transform:scale(.85);} to{opacity:1; transform:none;}}
+.hero-inner > div:first-child > *,
+.page-hero .container > *{opacity:0; animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards;}
+.hero-inner > div:first-child > *:nth-child(1), .page-hero .container > *:nth-child(1){animation-delay:.05s;}
+.hero-inner > div:first-child > *:nth-child(2), .page-hero .container > *:nth-child(2){animation-delay:.15s;}
+.hero-inner > div:first-child > *:nth-child(3), .page-hero .container > *:nth-child(3){animation-delay:.3s;}
+.hero-inner > div:first-child > *:nth-child(4), .page-hero .container > *:nth-child(4){animation-delay:.45s;}
+.hero-inner > div:first-child > *:nth-child(5){animation-delay:.6s;}
+.hero-card{opacity:0; animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) .35s forwards;}
+.pill-rating{opacity:0; animation:popIn .6s ease .9s forwards, bob 5s ease-in-out 1.5s infinite;}
+.pill-badge{opacity:0; animation:popIn .6s ease 1.1s forwards, bob 5s ease-in-out 2.2s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+
+/* Gold shimmer sweeping across the italic headline words */
+.hero h1 em, .page-hero h1 em, .cta-band h2 em{
+  background:linear-gradient(100deg, var(--gold-deep) 0%, var(--gold-deep) 40%, #E8C766 50%, var(--gold-deep) 60%, var(--gold-deep) 100%);
+  background-size:250% 100%;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  animation:shimmer 5s ease-in-out 1.2s infinite;
+}
+@keyframes shimmer{0%{background-position:100% 0;} 60%,100%{background-position:-50% 0;}}
+
+/* Logo star gently twinkles */
+.logo-mark path{transform-origin:37px 10px; animation:twinkle 3.5s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0); opacity:1;} 50%{transform:scale(.75) rotate(45deg); opacity:.7;}}
+
+/* Soft glowing orb behind hero drifts slowly */
+.hero::before{animation:drift 12s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translate(0,0);} to{transform:translate(-60px,40px);}}
+
+/* Scroll reveal — elements fade up as they come into view (added by main.js) */
+.js .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+.js .reveal.visible{opacity:1; transform:none;}
+
+/* Button arrow nudge + shine */
+.btn-primary, .btn-gold{position:relative; overflow:hidden;}
+.btn-primary::after, .btn-gold::after{
+  content:""; position:absolute; top:0; left:-75%; width:50%; height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+  transform:skewX(-20deg); transition:left .6s ease;
+}
+.btn-primary:hover::after, .btn-gold:hover::after{left:125%;}
+
+/* Service icons spin a little on hover */
+.service-card .service-icon, .stat-card .service-icon{transition:transform .4s ease, background .3s ease, color .3s ease;}
+.service-card:hover .service-icon, .stat-card:hover .service-icon{transform:rotate(-8deg) scale(1.08); background:var(--gold-bright); color:var(--ink);}
+.stat-card{transition:transform .25s ease, border-color .25s ease;}
+.stat-card:hover{transform:translateY(-6px); border-color:var(--gold);}
+
+/* Numbers in "Why us" fill gold on hover */
+.why-item .why-num{transition:background .3s ease, color .3s ease, transform .3s ease;}
+.why-item:hover .why-num{background:var(--gold-bright); color:var(--ink); transform:scale(1.1);}
+
+/* Pricing cards lift on hover */
+.price-card{transition:transform .25s ease, border-color .25s ease;}
+.price-card:not(.featured):hover{transform:translateY(-6px); border-color:rgba(212,175,55,.6);}
+.price-card.featured:hover{transform:scale(1.03) translateY(-6px);}
+
+/* Images zoom gently on hover */
+.hero-card, .why-visual, .split-section{overflow:visible;}
+.hero-card img, .why-visual img, .split-section img{transition:transform .8s ease;}
+.hero-card:hover img, .why-visual:hover img{transform:scale(1.03);}
+
+/* Strip pauses when hovered */
+.strip:hover .strip-track{animation-play-state:paused;}
+
+/* Header gets a shadow once you scroll */
+header{transition:box-shadow .3s ease;}
+header.scrolled{box-shadow:0 6px 20px -12px rgba(20,20,20,.25);}
+
+/* Respect people who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation:none !important; transition:none !important;}
+  .hero-inner > div:first-child > *, .page-hero .container > *, .hero-card, .floating-pill{opacity:1 !important;}
+  .js .reveal{opacity:1; transform:none;}
+  .hero h1 em, .page-hero h1 em, .cta-band h2 em{color:var(--gold-deep); background:none;}
+}
