@@ -7,7 +7,7 @@ A simple website with a working contact form. When someone submits the form:
 ## What's in this folder
 
 - `public/index.html`, `public/about.html` — the website pages
-- `public/styles.css` — all styling (black & gold brand colours are at the top)
+- `public/styles.css` — all styling (teal & mint brand colours are at the top)
 - `public/main.js` — mobile menu + contact form script
 - `server.js` — the backend that receives form submissions
 - `data/leads.json` — where enquiries are saved (created automatically)
